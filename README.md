@@ -1,5 +1,7 @@
 # EuroStay AI
 
+[![CI](https://github.com/meraj687/EuroStay-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/meraj687/EuroStay-AI/actions/workflows/ci.yml)
+
 **An end-to-end AI platform for European travel**, built on 515,000 real hotel
 reviews and 51,700 Airbnb listings from 10 European cities: data engineering,
 statistics, machine learning, NLP, a RAG chatbot, a secured API, a web app,
