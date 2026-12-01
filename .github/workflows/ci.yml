@@ -105,7 +105,8 @@ jobs:
           tags: eurostay-web:ci
           push: false
       - name: Trivy scan of the API image (report only for now)
-        uses: aquasecurity/trivy-action@0.28.0
+        # Pinned to a commit hash (v0.36.0), not a tag: tags can be moved, hashes can't.
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
         with:
           image-ref: eurostay-api:ci
           severity: CRITICAL,HIGH
