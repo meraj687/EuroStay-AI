@@ -1,0 +1,104 @@
+# EuroStay AI with Docker Compose.
+#
+# Before the first run, create the data and models on your computer
+# (steps 1-5 in the README), then:
+#
+#   docker compose up -d --build api web     -> web app on http://localhost:8501
+#                                               API docs on http://localhost:8000/docs
+#   docker compose up -d db                  -> PostgreSQL (Step 1)
+#   docker compose run --rm etl              -> load Kaggle data into PostgreSQL
+#
+# Networks: "internal" has no internet access; the database and ETL job live
+# only there. The API is on both networks (Docker can only publish a port from
+# a normal network), and the web app is on "public" and talks to the API.
+# Every published port is bound to 127.0.0.1: reachable from this computer only.
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:5432:5432"             # only reachable from your own computer
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks: [internal]
+    profiles: ["postgres"]                # started only when asked for
+
+  etl:
+    build:
+      context: .
+      dockerfile: docker/etl.Dockerfile
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      HOTELS_CSV: /app/data/raw/hotel_reviews/Hotel_Reviews.csv
+      AIRBNB_DIR: /app/data/raw/airbnb
+    volumes:
+      - ./data/raw:/app/data/raw:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [internal]
+    profiles: ["postgres"]
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    environment:
+      DATABASE_URL: sqlite:////app/data/eurostay.db
+      CHROMA_DIR: /app/chroma
+      API_KEY: ${API_KEY:-}               # set in .env to require an API key
+      RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-60}
+      CORS_ORIGINS: http://localhost:8501
+      ALLOWED_HOSTS: localhost,127.0.0.1,api   # requests for any other Host are rejected
+    volumes:
+      - ./models:/app/models:ro           # trained models (read-only)
+      - ./data/eurostay.db:/app/data/eurostay.db:ro
+      - ${CHROMA_DIR:-./data/chroma}:/app/chroma
+    ports:
+      - "127.0.0.1:8000:8000"
+    read_only: true                       # the container's own files can't be changed
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    deploy:
+      resources:
+        limits: {cpus: "2", memory: 3G}
+    networks: [internal, public]
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+    environment:
+      API_URL: http://api:8000            # inside Docker, the API's host name is its service name
+      API_KEY: ${API_KEY:-}
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      api:
+        condition: service_healthy
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [public]
+
+volumes:
+  pgdata:
+
+networks:
+  internal:
+    internal: true                        # no route to the internet
+  public: {}

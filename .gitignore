@@ -1,0 +1,29 @@
+# --- Secrets: NEVER commit real passwords or API keys ---
+.env
+
+# --- Data: raw Kaggle files are large and have their own licence ---
+data/raw/**
+!data/raw/README.md
+*.db
+*.sqlite
+data/chroma/
+
+# --- Trained models: binary and re-creatable with `python -m eurostay.ml.train` ---
+# (the small .json metadata next to each model IS committed)
+models/*.joblib
+
+# --- Python build/cache files ---
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# --- Tools ---
+.ipynb_checkpoints/
+mlruns/
+mlartifacts/
+mlflow.db
+.claude/
+.idea/
+.vscode/

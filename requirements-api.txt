@@ -1,0 +1,17 @@
+# What the API container needs (Step 6). PyTorch is installed separately in the
+# Dockerfile from the CPU-only index (~200 MB instead of ~2 GB with GPU support).
+-r requirements.txt
+# Security: upgraded after pip-audit (Step 7). starlette < 1.3.1 had 7 known
+# vulnerabilities in request handling; pinned explicitly so it can't drift back.
+fastapi==0.165.0
+starlette==1.10.0
+uvicorn==0.32.0
+# transformers 4.45.2 and torch 2.4.1 have known issues, mostly about loading
+# UNTRUSTED models and crashes in functions we don't use; we only load pinned,
+# trusted models offline. Upgrading needs transformers 5 (major version):
+# planned separately. Assessment: security/accepted-vulns.txt
+transformers==4.45.2
+sentence-transformers==5.7.0      # was 3.2.1 (1 vulnerability); same embeddings, verified
+# chromadb: 4 known issues, all in ChromaDB's network SERVER mode, which we
+# don't use (embedded only, no port). No fixed version exists yet.
+chromadb==1.0.15

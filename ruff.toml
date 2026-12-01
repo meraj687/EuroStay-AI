@@ -1,0 +1,8 @@
+# Ruff: a fast Python linter. Runs in CI on every push.
+line-length = 132
+target-version = "py312"
+
+[lint]
+# E/W: style errors, F: real bugs (undefined names, unused imports),
+# B: likely bugs (bugbear), I: import order, UP: modern Python syntax
+select = ["E", "W", "F", "B", "I", "UP"]

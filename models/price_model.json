@@ -1,0 +1,68 @@
+{
+  "model": "HistGradientBoostingRegressor",
+  "target": "log(price_eur)",
+  "features": [
+    "city",
+    "day_type",
+    "room_type",
+    "person_capacity",
+    "bedrooms",
+    "dist_centre_km",
+    "metro_dist_km",
+    "attr_index_norm",
+    "rest_index_norm",
+    "cleanliness_rating",
+    "guest_satisfaction",
+    "lat",
+    "lng",
+    "host_is_superhost",
+    "multi",
+    "biz"
+  ],
+  "categories": {
+    "city": [
+      "Amsterdam",
+      "Athens",
+      "Barcelona",
+      "Berlin",
+      "Budapest",
+      "Lisbon",
+      "London",
+      "Paris",
+      "Rome",
+      "Vienna"
+    ],
+    "day_type": [
+      "weekday",
+      "weekend"
+    ],
+    "room_type": [
+      "Entire home/apt",
+      "Private room",
+      "Shared room"
+    ]
+  },
+  "params": {
+    "min_samples_leaf": 20,
+    "max_leaf_nodes": 63,
+    "max_iter": 800,
+    "learning_rate": 0.03,
+    "l2_regularization": 0.1
+  },
+  "test_metrics": {
+    "mae_eur": 71.0,
+    "median_abs_pct_error": 17.3,
+    "within_20pct": 56.2,
+    "r2_log": 0.728
+  },
+  "baseline_test_metrics": {
+    "mae_eur": 96.6,
+    "median_abs_pct_error": 24.1,
+    "within_20pct": 42.4,
+    "r2_log": 0.494
+  },
+  "train_rows": 41339,
+  "test_rows": 10368,
+  "trained_at": "2026-12-01T11:22:16+00:00",
+  "sklearn_version": "1.5.2"
+}

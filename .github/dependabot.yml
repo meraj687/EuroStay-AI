@@ -1,0 +1,13 @@
+# Dependabot opens pull requests when a pinned library or GitHub Action has an
+# update (security fixes included). CI then tests each update automatically.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly

@@ -1,0 +1,35 @@
+{
+  "model": "TF-IDF (1-2 grams, separate positive/negative vocabularies) + LogisticRegression",
+  "label": "reviewer_score < 5",
+  "threshold": 0.812,
+  "split": {
+    "valid_start": "2016-11-01",
+    "test_start": "2017-02-01",
+    "train": {
+      "reviews": 318971,
+      "bad_pct": 4.17
+    },
+    "valid": {
+      "reviews": 62185,
+      "bad_pct": 4.36
+    },
+    "test": {
+      "reviews": 134056,
+      "bad_pct": 4.63
+    }
+  },
+  "test_metrics": {
+    "threshold": 0.812,
+    "pr_auc": 0.568,
+    "roc_auc": 0.944,
+    "precision": 0.515,
+    "recall": 0.564,
+    "f1": 0.538,
+    "true_pos": 3499,
+    "false_pos": 3296,
+    "false_neg": 2709,
+    "true_neg": 124552
+  },
+  "trained_at": "2026-12-01T11:53:43+00:00",
+  "sklearn_version": "1.5.2"
+}

@@ -1,0 +1,10 @@
+# Exact versions ("pinning") so the project behaves the same on every machine
+# and so security scanners know exactly what to check.
+pandas==2.2.3              # load and clean tables of data
+SQLAlchemy==2.0.36         # talk to SQLite and PostgreSQL with the same code
+psycopg[binary]==3.2.3     # PostgreSQL driver used by SQLAlchemy
+pydantic-settings==2.6.1   # read settings (like DATABASE_URL) from .env safely
+scipy==1.13.1              # statistical tests (Step 2)
+matplotlib==3.10.0         # charts (Step 2)
+scikit-learn==1.5.2        # machine learning models and evaluation (Step 3)
+joblib==1.4.2              # save and load trained models (Step 3)

@@ -1,0 +1,16 @@
+# Files Docker must NOT copy into the image.
+# Keeps images small and keeps secrets and data out of them.
+.env
+.git
+.venv
+venv
+__pycache__
+*.pyc
+.pytest_cache
+data
+*.db
+docs
+tests
+reports
+models
+.claude

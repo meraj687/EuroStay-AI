@@ -1,0 +1,71 @@
+# Known vulnerabilities we have assessed and ACCEPTED for now (pip-audit ids).
+# CI ignores exactly these ids; any NEW vulnerability still fails the build.
+# Reviewed: 2026-12-01. Re-review when upgrading, or at least every 3 months.
+#
+# chromadb 1.0.15 (no fixed version exists):
+#   All four are about ChromaDB running as a network SERVER (unauthenticated code
+#   injection via remote models, tenant/RBAC authorization). We use ChromaDB
+#   embedded in our own process with no Chroma server and no open port.
+#   Rule: never run `chroma run` / Chroma's HTTP server for this project.
+PYSEC-2026-311
+PYSEC-2026-3813
+PYSEC-2026-3814
+PYSEC-2026-3815
+#
+# torch 2.4.1 and transformers 4.45.2 (fixes need torch 2.13 / transformers 5.x):
+#   Mostly (a) remote code execution when LOADING an untrusted model/checkpoint,
+#   (b) crashes/denial of service in specific functions or model types
+#   (lstm_cell, rnn unpack, torch.jit, ctc_loss, several tokenizers' regexes),
+#   (c) the Trainer class. We only load two models, pinned to exact commit
+#   hashes, offline, and run inference on BERT-style text models.
+#   Exposure is LOW BUT NOT ZERO: advisories were reviewed from their summaries,
+#   not each one in depth. Planned fix: upgrade to transformers 5 + torch 2.13.
+# torch 2.4.1
+PYSEC-2024-259
+PYSEC-2025-189
+PYSEC-2025-190
+PYSEC-2025-191
+PYSEC-2025-192
+PYSEC-2025-193
+PYSEC-2025-194
+PYSEC-2025-195
+PYSEC-2025-198
+PYSEC-2025-203
+PYSEC-2025-204
+PYSEC-2025-205
+PYSEC-2025-206
+PYSEC-2025-207
+PYSEC-2025-208
+PYSEC-2025-209
+PYSEC-2025-41
+PYSEC-2026-139
+PYSEC-2026-1856
+PYSEC-2026-1970
+PYSEC-2026-2286
+# transformers 4.45.2
+PYSEC-2024-227
+PYSEC-2024-228
+PYSEC-2024-229
+PYSEC-2025-211
+PYSEC-2025-212
+PYSEC-2025-213
+PYSEC-2025-214
+PYSEC-2025-215
+PYSEC-2025-216
+PYSEC-2025-217
+PYSEC-2025-218
+PYSEC-2025-40
+PYSEC-2026-1977
+PYSEC-2026-1980
+PYSEC-2026-1981
+PYSEC-2026-1982
+PYSEC-2026-1983
+PYSEC-2026-1984
+PYSEC-2026-1985
+PYSEC-2026-1986
+PYSEC-2026-1987
+PYSEC-2026-1988
+PYSEC-2026-2288
+PYSEC-2026-2289
+PYSEC-2026-2290
+PYSEC-2026-3929

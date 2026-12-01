@@ -1,0 +1,5 @@
+# Tools needed only while developing (not inside the production Docker image).
+-r requirements.txt
+pytest==9.2.0   # was 8.3.4 (1 known vulnerability)
+httpx==0.27.2   # needed by FastAPI's TestClient in tests/test_api.py
+ruff==0.12.4    # code style and bug-pattern checks (CI)

@@ -1,0 +1,6 @@
+# Store text files with LF line endings in the repository, so Windows checkouts
+# and GitHub's Linux CI machines read the same content (e.g. CI's grep on
+# security/accepted-vulns.txt would otherwise see "\r" at line ends).
+* text=auto eol=lf
+*.png binary
+*.joblib binary
