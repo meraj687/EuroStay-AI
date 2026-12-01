@@ -4,7 +4,7 @@
 # Everything else runs with requirements.txt alone
 # (use: python -m eurostay.nlp.classifier --skip-transformer).
 -r requirements.txt
-torch==2.4.1
+torch==2.15.0
 transformers==4.45.2
 sentence-transformers==5.7.0
 chromadb==1.0.15
