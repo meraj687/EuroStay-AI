@@ -124,4 +124,5 @@ with review_tab:
         result = call("POST", "/review/classify", json={"positive": liked, "negative": disliked})
         if result:
             label = "Likely a bad review (score below 5)" if result["is_bad"] else "Likely fine"
-            st.metric(label, f"{result['p_bad']:.0%} probability of a bad score")
+            # One decimal: rounding 0.997 to "100%" would claim a certainty no model has.
+            st.metric(label, f"{result['p_bad']:.1%} probability of a bad score")

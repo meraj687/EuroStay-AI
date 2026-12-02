@@ -53,6 +53,8 @@ jobs:
           key: hf-${{ hashFiles('eurostay/rag/index.py') }}
       - name: Install dependencies (CPU-only PyTorch)
         run: |
+          # The runner's preinstalled setuptools 78.1.0 has known vulnerabilities; upgrade it first.
+          pip install --upgrade "setuptools>=84.1.0"
           pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
           pip install -r requirements-dev.txt -r requirements-api.txt mlflow-skinny==3.18.0 alembic==1.20.1
       - name: Run tests
