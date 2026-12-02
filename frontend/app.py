@@ -5,6 +5,11 @@
 The app never loads models itself: it only calls the API (API_URL). That's
 how real products are split: the frontend can be redeployed, scaled or
 replaced without touching the models, and the API can serve other clients too.
+
+In-process mode (EUROSTAY_IN_PROCESS=1), for single-process hosts such as
+Streamlit Community Cloud: the SAME FastAPI app runs inside this process and is
+called through FastAPI's TestClient, so every request still goes through the
+API's validation, error handling and security checks.
 """
 import os
 
@@ -14,14 +19,29 @@ import streamlit as st
 API_URL = os.getenv("API_URL", "http://localhost:8000")
 API_KEY = os.getenv("API_KEY")  # sent only if the API requires one
 HEADERS = {"X-API-Key": API_KEY} if API_KEY else {}
+IN_PROCESS = os.getenv("EUROSTAY_IN_PROCESS") == "1"
 
 st.set_page_config(page_title="EuroStay AI", page_icon="🏨", layout="centered")
+
+
+@st.cache_resource(show_spinner="Loading the models (first visit only, about a minute)...")
+def in_process_api():
+    """Create the FastAPI app once per server, shared by all visitors."""
+    from fastapi.testclient import TestClient
+
+    from eurostay.api.main import create_app
+
+    # All visitors share one in-process client, so the per-client limit is set higher.
+    return TestClient(create_app(api_key=API_KEY, rate_limit=600))
 
 
 def call(method: str, path: str, **kwargs):
     """Call the API; show a friendly message instead of a crash when something fails."""
     try:
-        r = requests.request(method, f"{API_URL}{path}", headers=HEADERS, timeout=60, **kwargs)
+        if IN_PROCESS:
+            r = in_process_api().request(method, path, headers=HEADERS, **kwargs)
+        else:
+            r = requests.request(method, f"{API_URL}{path}", headers=HEADERS, timeout=60, **kwargs)
     except requests.ConnectionError:
         st.error(f"Can't reach the API at {API_URL}. Is it running?")
         return None
@@ -32,7 +52,7 @@ def call(method: str, path: str, **kwargs):
     if r.status_code == 429:
         st.warning("Too many requests. Please wait a minute.")
         return None
-    if not r.ok:
+    if r.status_code >= 400:  # works for both requests and TestClient (httpx) responses
         st.error(f"The API returned an error ({r.status_code}).")
         return None
     return r.json()

@@ -97,6 +97,15 @@ With Docker, after the steps above:
 docker compose up -d --build api web
 ```
 
+### Live demo (Streamlit Community Cloud, free)
+
+`demo/streamlit_app.py` runs the whole app in one process (the FastAPI app is called
+in-process, so validation and security checks still apply), uses the ONNX version of the
+embedding model (no PyTorch; verified identical top-10 search results), and downloads the
+models, vector index and a 1.3 MB database from the Hugging Face dataset
+[`MAryaan/eurostay-ai-demo-data`](https://huggingface.co/datasets/MAryaan/eurostay-ai-demo-data),
+pinned to an exact commit. Deploy on share.streamlit.io with main file `demo/streamlit_app.py` and Python 3.12.
+
 Options (see `.env.example`): `API_KEY`, `RATE_LIMIT_PER_MINUTE`, `CHROMA_DIR` (on Windows, keep it a short path),
 `MLFLOW_TRACKING_URI=sqlite:///mlflow.db` to track experiments in MLflow.
 
