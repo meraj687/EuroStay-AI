@@ -63,7 +63,9 @@ jobs:
           # (that's how 53 pillow issues went unnoticed); this scans the real environment.
           pip install pip-audit==2.10.1
           IGNORE=$(grep '^PYSEC' security/accepted-vulns.txt | sed 's/^/--ignore-vuln /' | tr '\n' ' ')
-          pip-audit --progress-spinner off $IGNORE
+          pip-audit --progress-spinner off $IGNORE -f json -o audit.json || true
+          # Report each finding as a GitHub error annotation (visible on the run page) and fail if any.
+          python .github/report_audit.py audit.json
 
   security:
     runs-on: ubuntu-latest
