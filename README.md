@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/meraj687/EuroStay-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/meraj687/EuroStay-AI/actions/workflows/ci.yml)
 
+**▶ [Live demo: eurostay-ai.streamlit.app](https://eurostay-ai.streamlit.app)** (the first visit may take about a minute while the models load)
+
 **An end-to-end AI platform for European travel**, built on 515,000 real hotel
 reviews and 51,700 Airbnb listings from 10 European cities: data engineering,
 statistics, machine learning, NLP, a RAG chatbot, a secured API, a web app,
@@ -98,6 +100,8 @@ docker compose up -d --build api web
 ```
 
 ### Live demo (Streamlit Community Cloud, free)
+
+Running at **https://eurostay-ai.streamlit.app**.
 
 `demo/streamlit_app.py` runs the whole app in one process (the FastAPI app is called
 in-process, so validation and security checks still apply), uses the ONNX version of the
