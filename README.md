@@ -69,6 +69,7 @@ See [`data/raw/README.md`](data/raw/README.md) for where to put the files.
 ## Run it
 
 ```powershell
+python -m venv .venv; .venv\Scripts\activate
 pip install -r requirements-dev.txt -r requirements-nlp.txt
 python -m eurostay.load_data            # 1. load data
 python -m eurostay.analysis.run_eda     # 2. analysis report
@@ -134,5 +135,5 @@ their own licences; check each dataset's page before reusing the data or the gen
 - The vector index uses a sample of 30 reviews per hotel; complaint statistics use all reviews.
 - The optional Claude answer mode (`--llm claude`) is implemented but not yet tested with an API key.
 - The Docker images and the CI workflow are written and checked but haven't yet run (no Docker on the development machine).
-- torch and transformers have known vulnerabilities whose fixes need a major upgrade;
-  assessed as low exposure here (see [`security/accepted-vulns.txt`](security/accepted-vulns.txt)).
+- One accepted dependency risk remains: chromadb's known issues affect only its network-server mode,
+  which this project doesn't use, and no fixed version exists yet (see [`security/accepted-vulns.txt`](security/accepted-vulns.txt)).

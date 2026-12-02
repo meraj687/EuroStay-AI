@@ -169,11 +169,47 @@ clear message) and 1 old-style `isinstance`. The line limit was set at 132 chara
 
 ---
 
-## 8. Recommended next steps
+## 8. Update (2026-12-02): the big upgrade
+
+The accepted torch and transformers risks are now **fixed**, not just documented.
+
+**1. A clean project environment.** Everything was installed into a new `.venv` inside
+the project instead of the main Python, which had conflicting TensorFlow, torchvision and
+protobuf versions. Side effect: none of the earlier workarounds were needed in it.
+
+**2. The upgrade:** torch 2.4.1 → **2.15.0**, transformers 4.45.2 → **5.25.0**,
+sentence-transformers → **6.3.0**, numpy 1.26 → **2.2**.
+
+**3. Verified before trusting it:**
+
+| Check | Before | After |
+|---|---|---|
+| Saved price model (created under numpy 1, loaded under numpy 2) | €389.15 | €389.15 |
+| Saved review classifier | p_bad 0.996 | 0.996 |
+| Embeddings (search index compatibility) | — | max difference 9e-8, so the index stays valid |
+| DistilBERT on transformers 5 | 0.986 | 0.986 |
+| Tests | 49 + 1 skipped | **50 passed** (MLflow test runs too) |
+
+**4. A deeper audit found what the old one missed.** The CI audit used `--no-deps`, so it
+only checked libraries *we* list. Auditing **every installed package** found:
+- **pillow** 10.4.0, an image library pulled in by matplotlib and Streamlit: **53** issues
+  (crafted image files), held back by the old Streamlit version
+- **streamlit** 1.39.0 (2) and **requests** 2.32.3 (2)
+
+All three were upgraded (streamlit 1.68.0, pillow 13.0.0, requests 2.34.2) and pinned in the new
+`requirements-web.txt`; the web app was re-tested in the browser with identical results.
+**CI now also audits the complete installed environment** after the tests run.
+
+**Result:** of 6 + 3 packages with known issues, only **chromadb** remains (4 issues, server mode only,
+no fix exists). The accepted list went from 51 ids to 4.
+
+> Lesson: an audit is only as good as what it can see. Indirect dependencies are
+> part of the attack surface too.
+
+## 9. Recommended next steps
 
 1. **Push to GitHub** and let CI run for the first time; fix whatever the first run finds.
-2. **Upgrade to transformers 5 and torch 2.13** to clear most remaining accepted
-   vulnerabilities. Then re-run the classifier, re-check that embeddings are identical, and re-run the RAG evaluation.
+2. ~~Upgrade to transformers 5 and torch~~: done, see section 8.
 3. **Install Docker Desktop** and run `docker compose up -d --build api web`.
 4. Pin GitHub Actions to commit hashes instead of version tags (stronger supply-chain protection).
 5. Optionally deploy the web app (e.g. Hugging Face Spaces) for a live demo link on your CV.

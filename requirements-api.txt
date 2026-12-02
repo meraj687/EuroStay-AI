@@ -6,12 +6,11 @@
 fastapi==0.165.0
 starlette==1.10.0
 uvicorn==0.32.0
-# transformers 4.45.2 and torch 2.4.1 have known issues, mostly about loading
-# UNTRUSTED models and crashes in functions we don't use; we only load pinned,
-# trusted models offline. Upgrading needs transformers 5 (major version):
-# planned separately. Assessment: security/accepted-vulns.txt
-transformers==4.45.2
-sentence-transformers==5.7.0      # was 3.2.1 (1 vulnerability); same embeddings, verified
+# Upgraded from transformers 4.45.2 / torch 2.4.1 to clear 47 known vulnerabilities.
+# Verified: same predictions from both saved models, embeddings identical
+# (max difference 9e-8), all 50 tests pass.
+transformers==5.25.0
+sentence-transformers==6.3.0
 # chromadb: 4 known issues, all in ChromaDB's network SERVER mode, which we
 # don't use (embedded only, no port). No fixed version exists yet.
 chromadb==1.0.15

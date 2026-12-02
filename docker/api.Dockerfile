@@ -7,7 +7,7 @@ FROM python:3.12-slim AS builder
 WORKDIR /build
 COPY requirements.txt requirements-api.txt ./
 # CPU-only PyTorch: the API runs on normal servers without a GPU.
-RUN pip install --no-cache-dir --prefix=/install torch==2.4.1 --index-url https://download.pytorch.org/whl/cpu \
+RUN pip install --no-cache-dir --prefix=/install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu \
  && pip install --no-cache-dir --prefix=/install -r requirements-api.txt
 
 # Download the embedding model once, at build time, so the running container

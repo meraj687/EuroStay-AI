@@ -1,0 +1,7 @@
+# What the Streamlit web app needs (frontend/app.py and the web Docker image).
+# Security: upgraded after a full-environment audit (Dec 2026):
+#   streamlit 1.39.0 -> 1.68.0 (2 vulnerabilities), requests 2.32.3 -> 2.34.2 (2),
+#   pillow 10.4.0 -> 13.0.0 (53, crafted-image decoding; held back by old streamlit)
+streamlit==1.68.0
+requests==2.34.2
+pillow==13.0.0

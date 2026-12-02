@@ -32,7 +32,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install ruff==0.12.4
-      - run: ruff check eurostay frontend tests
+      - run: ruff check eurostay frontend tests deploy
 
   test:
     runs-on: ubuntu-latest
@@ -53,10 +53,17 @@ jobs:
           key: hf-${{ hashFiles('eurostay/rag/index.py') }}
       - name: Install dependencies (CPU-only PyTorch)
         run: |
-          pip install torch==2.4.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
           pip install -r requirements-dev.txt -r requirements-api.txt mlflow-skinny==3.18.0 alembic==1.20.1
       - name: Run tests
         run: pytest -q
+      - name: pip-audit of EVERY installed package (including indirect dependencies)
+        run: |
+          # The pinned-file audit in the security job can't see indirect dependencies
+          # (that's how 53 pillow issues went unnoticed); this scans the real environment.
+          pip install pip-audit==2.10.1
+          IGNORE=$(grep '^PYSEC' security/accepted-vulns.txt | sed 's/^/--ignore-vuln /' | tr '\n' ' ')
+          pip-audit --progress-spinner off $IGNORE
 
   security:
     runs-on: ubuntu-latest
@@ -69,12 +76,12 @@ jobs:
           python-version: "3.12"
       - run: pip install bandit==1.9.4 pip-audit==2.10.1
       - name: Bandit (security problems in our code)
-        run: bandit -r eurostay frontend
+        run: bandit -r eurostay frontend deploy
       - name: pip-audit (known vulnerabilities in pinned libraries)
         run: |
           # Ignore ONLY the assessed ids in security/accepted-vulns.txt; anything new fails.
           IGNORE=$(grep '^PYSEC' security/accepted-vulns.txt | sed 's/^/--ignore-vuln /' | tr '\n' ' ')
-          for f in requirements-api.txt requirements-dev.txt requirements-nlp.txt; do
+          for f in requirements-api.txt requirements-dev.txt requirements-nlp.txt requirements-web.txt; do
             echo "== $f"
             pip-audit -r "$f" --no-deps --progress-spinner off $IGNORE
           done

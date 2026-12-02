@@ -2,9 +2,10 @@
 # instead of loading any models.
 FROM python:3.12-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
-RUN pip install --no-cache-dir streamlit==1.39.0 requests==2.32.3 \
- && useradd --create-home --uid 1000 appuser
 WORKDIR /app
+COPY requirements-web.txt .
+RUN pip install --no-cache-dir -r requirements-web.txt \
+ && useradd --create-home --uid 1000 appuser
 COPY --chown=appuser:appuser frontend/app.py ./app.py
 USER appuser
 
