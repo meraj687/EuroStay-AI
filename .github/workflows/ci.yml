@@ -90,7 +90,7 @@ jobs:
             pip-audit -r "$f" --no-deps --progress-spinner off $IGNORE
           done
       - name: gitleaks (passwords or API keys committed by mistake)
-        uses: gitleaks/gitleaks-action@v2
+        uses: gitleaks/gitleaks-action@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
