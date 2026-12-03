@@ -13,4 +13,4 @@ transformers==5.25.0
 sentence-transformers==6.3.0
 # chromadb: 4 known issues, all in ChromaDB's network SERVER mode, which we
 # don't use (embedded only, no port). No fixed version exists yet.
-chromadb==1.0.15
+chromadb==1.5.9
