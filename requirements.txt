@@ -3,7 +3,7 @@
 pandas==2.2.3              # load and clean tables of data
 SQLAlchemy==2.0.36         # talk to SQLite and PostgreSQL with the same code
 psycopg[binary]==3.2.3     # PostgreSQL driver used by SQLAlchemy
-pydantic-settings==2.6.1   # read settings (like DATABASE_URL) from .env safely
+pydantic-settings==2.16.4   # read settings (like DATABASE_URL) from .env safely
 scipy==1.13.1              # statistical tests (Step 2)
 matplotlib==3.10.0         # charts (Step 2)
 pillow==13.0.0             # image library used by matplotlib; pinned for security (10.x had 53 known issues)

@@ -2,7 +2,7 @@
 # embeddings use the ONNX version of the same model (onnxruntime comes with chromadb).
 pandas==2.2.3
 SQLAlchemy==2.0.36
-pydantic-settings==2.6.1
+pydantic-settings==2.16.4
 scipy==1.13.1
 matplotlib==3.10.0
 pillow==13.0.0
